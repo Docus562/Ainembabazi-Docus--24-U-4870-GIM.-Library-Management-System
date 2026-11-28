@@ -1,0 +1,29 @@
+﻿# Environment & secrets
+.env
+.env.*
+!.env.example
+/config/local.php
+/config/db.local.php
+/config/*.secret.php
+
+# Cookies, logs, test scripts
+/cookie.txt
+*.log
+/test_hash_password.php
+/test_verify_password.php
+
+# Generated HTML snapshots from forgot/reset testing
+/book_details_resp.html
+/forgot_*.html
+/reset_*.html
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# IDE / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
