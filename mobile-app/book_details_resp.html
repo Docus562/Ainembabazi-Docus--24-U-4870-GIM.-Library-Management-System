@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraTrack — Library Management System</title>
+    <link rel="stylesheet" href="assests/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Top mini bar -->
+<div class="topbar">
+    <div class="container topbar-inner">
+        <div class="topbar-left">
+            <span><i class="fa-solid fa-phone"></i> +256 700 000 000</span>
+            <span><i class="fa-solid fa-envelope"></i> info@libratrack.com</span>
+        </div>
+        <div class="topbar-right">
+            <span><i class="fa-regular fa-clock"></i> Mon – Sat: 8:00 AM – 9:00 PM</span>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- Main navbar -->
+<header class="navbar" id="navbar">
+    <div class="container nav-container">
+        <a href="index.php" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-book-open-reader"></i></span>
+            <span class="logo-text">Libra<span>Track</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.php" class="active">Home</a>
+            <a href="books.php">Books</a>
+            <a href="categories.php">Categories</a>
+            <a href="about.php">About</a>
+            <a href="contact.php">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+                            <a href="login.php" class="btn btn-outline">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </a>
+                <a href="register.php" class="btn btn-primary">
+                    <i class="fa-solid fa-user-plus"></i> Register
+                </a>
+                    </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<main></main>
+<section class="page-hero book-detail-hero">
+    <div class="container page-hero-content reveal">
+        <span class="section-tag light-tag">Book Details</span>
+        <h1>Applied Cryptography</h1>
+        <p>Bruce Schneier • Cybersecurity</p>
+    </div>
+</section>
+
+<section class="book-detail-page">
+    <div class="container detail-grid">
+        <div class="detail-cover-card reveal">
+            <div class="detail-cover">
+                <span>A</span>
+            </div>
+            <div class="detail-cover-meta">
+                <span class="available-status available">
+                    Available Now                </span>
+                <span class="copies-count">3 copies available</span>
+            </div>
+        </div>
+
+        <div class="detail-content reveal">
+            <div class="detail-heading">
+                <span class="section-tag">Cybersecurity</span>
+                <h2>Applied Cryptography</h2>
+                <p class="detail-author">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                    Bruce Schneier                </p>
+            </div>
+
+            <div class="detail-meta">
+                <div>
+                    <span class="meta-label">ISBN</span>
+                    <span class="meta-value">9781119096726</span>
+                </div>
+                <div>
+                    <span class="meta-label">Publisher</span>
+                    <span class="meta-value">Wiley &amp; Sons</span>
+                </div>
+                <div>
+                    <span class="meta-label">Publication Year</span>
+                    <span class="meta-value">2015</span>
+                </div>
+            </div>
+
+            <div class="detail-description">
+                <h3>About this book</h3>
+                <p>Cybersecurity</p>
+            </div>
+
+            
+            
+            <div class="detail-actions">
+                                    <a href="borrow_book.php?action=borrow&id=14" class="btn btn-primary"><i class="fa-solid fa-book-reader"></i> Borrow Book</a>
+                    <a href="borrow_book.php?action=reserve&id=14" class="btn btn-outline"><i class="fa-solid fa-bookmark"></i> Reserve</a>
+                                <a href="books.php" class="btn btn-ghost-dark"><i class="fa-solid fa-arrow-left"></i> Back to Books</a>
+            </div>
+
+            <div class="detail-reviews">
+                <div class="review-head">
+                    <h3>Member Reviews</h3>
+                    <span class="review-count">4 Reviews</span>
+                </div>
+                <div class="review-list">
+                    <div class="review-card">
+                        <i class="fa-solid fa-star"></i>
+                        <p>Helpful, inspiring, and easy to understand.</p>
+                    </div>
+                    <div class="review-card">
+                        <i class="fa-solid fa-star"></i>
+                        <p>A great title for research and study.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-grid">
+
+        <div class="footer-col footer-about">
+            <a href="index.php" class="footer-logo">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <span>Libra<span>Track</span></span>
+            </a>
+            <p>
+                A modern library management system for students, staff and readers.
+                Borrow, reserve and discover titles from our growing catalog.
+            </p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.php"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+                <li><a href="books.php"><i class="fa-solid fa-angle-right"></i> Browse Books</a></li>
+                <li><a href="categories.php"><i class="fa-solid fa-angle-right"></i> Categories</a></li>
+                <li><a href="register.php"><i class="fa-solid fa-angle-right"></i> Become a Member</a></li>
+                <li><a href="login.php"><i class="fa-solid fa-angle-right"></i> Member Login</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="about.php"><i class="fa-solid fa-angle-right"></i> About Us</a></li>
+                <li><a href="contact.php"><i class="fa-solid fa-angle-right"></i> Contact</a></li>
+                <li><a href="#"><i class="fa-solid fa-angle-right"></i> Help &amp; FAQ</a></li>
+                <li><a href="#"><i class="fa-solid fa-angle-right"></i> Borrowing Rules</a></li>
+                <li><a href="#"><i class="fa-solid fa-angle-right"></i> Privacy Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Contact Info</h4>
+            <ul class="footer-contact">
+                <li><i class="fa-solid fa-location-dot"></i> Main Campus Library, Kampala, Uganda</li>
+                <li><i class="fa-solid fa-phone"></i> +256 700 000 000</li>
+                <li><i class="fa-solid fa-envelope"></i> info@libratrack.com</li>
+                <li><i class="fa-regular fa-clock"></i> Mon – Sat: 8:00 AM – 9:00 PM</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+            <p>&copy; 2026 LibraTrack. All rights reserved.</p>
+            <p>Built with <i class="fa-solid fa-heart"></i> for readers</p>
+        </div>
+    </div>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="assests/js/main.js"></script>
+</body>
+</html>

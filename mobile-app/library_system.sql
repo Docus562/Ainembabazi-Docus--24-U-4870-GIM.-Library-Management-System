@@ -1,0 +1,1129 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Oct 11, 2026 at 08:01 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `library_system`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `activity_logs`
+--
+
+CREATE TABLE `activity_logs` (
+  `ActivityID` int(11) NOT NULL,
+  `UserID` int(11) DEFAULT NULL,
+  `MemberID` int(11) DEFAULT NULL,
+  `ActorName` varchar(160) NOT NULL,
+  `ActorRole` varchar(30) NOT NULL,
+  `ActionName` varchar(100) NOT NULL,
+  `Details` varchar(500) DEFAULT NULL,
+  `IPAddress` varchar(45) DEFAULT NULL,
+  `CreatedAt` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `activity_logs`
+--
+
+INSERT INTO `activity_logs` (`ActivityID`, `UserID`, `MemberID`, `ActorName`, `ActorRole`, `ActionName`, `Details`, `IPAddress`, `CreatedAt`) VALUES
+(1, NULL, 1, 'Ainembabazi Docus', 'member', 'Login', 'Member signed in', '::1', '2026-09-20 11:11:00'),
+(2, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 14', '::1', '2026-09-20 11:32:24'),
+(3, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 14', '::1', '2026-09-20 11:32:30'),
+(4, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 10', '::1', '2026-09-20 11:35:29'),
+(5, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 10', '::1', '2026-09-20 11:35:39'),
+(6, NULL, 1, 'Ainembabazi Docus', 'member', 'Logout', 'User signed out', '::1', '2026-09-20 11:35:48'),
+(7, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-09-20 11:37:03'),
+(8, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Processed request #9', '::1', '2026-09-20 11:37:39'),
+(9, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Processed request #12', '::1', '2026-09-20 11:37:49'),
+(10, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Processed request #10', '::1', '2026-09-20 11:37:54'),
+(11, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Processed request #11', '::1', '2026-09-20 11:38:03'),
+(12, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-09-20 11:38:12'),
+(13, NULL, 1, 'Ainembabazi Docus', 'member', 'Login', 'Member signed in', '::1', '2026-09-20 11:38:47'),
+(14, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 10', '::1', '2026-09-20 12:03:03'),
+(15, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 10', '::1', '2026-09-20 12:03:15'),
+(16, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 7', '::1', '2026-09-20 12:05:39'),
+(17, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 7', '::1', '2026-09-20 12:05:52'),
+(18, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 7', '::1', '2026-09-20 12:10:07'),
+(19, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 7', '::1', '2026-09-20 12:10:21'),
+(20, NULL, 1, 'Ainembabazi Docus', 'member', 'Logout', 'User signed out', '::1', '2026-09-20 12:10:25'),
+(21, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-09-20 12:11:28'),
+(22, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-09-20 12:16:01'),
+(23, NULL, 1, 'Ainembabazi Docus', 'member', 'Login', 'Member signed in', '::1', '2026-09-20 12:16:34'),
+(24, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 10', '::1', '2026-09-20 12:16:45'),
+(25, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 10', '::1', '2026-09-20 12:16:55'),
+(26, NULL, 1, 'Ainembabazi Docus', 'member', 'Logout', 'User signed out', '::1', '2026-09-20 12:16:57'),
+(27, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-09-20 12:17:31'),
+(28, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Processed request #15', '::1', '2026-09-20 12:17:40'),
+(29, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Processed request #13', '::1', '2026-09-20 12:17:50'),
+(30, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 7', '::1', '2026-09-20 12:20:35'),
+(31, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 10', '::1', '2026-09-20 12:20:48'),
+(32, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 10', '::1', '2026-09-20 12:21:39'),
+(33, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 10', '::1', '2026-09-20 12:21:46'),
+(34, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Rejectd', 'Librarian rejectd  for Book ID 10', '::1', '2026-09-20 12:21:53'),
+(35, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 7', '::1', '2026-09-20 12:23:26'),
+(36, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 7', '::1', '2026-09-20 12:25:00'),
+(37, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 7', '::1', '2026-09-20 12:25:16'),
+(38, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 7', '::1', '2026-09-20 12:27:27'),
+(39, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Rejectd', 'Librarian rejectd  for Book ID 7', '::1', '2026-09-20 12:27:51'),
+(40, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-09-20 12:45:43'),
+(41, NULL, 1, 'Ainembabazi Docus', 'member', 'Login', 'Member signed in', '::1', '2026-09-20 12:46:13'),
+(42, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 10', '::1', '2026-09-20 12:47:20'),
+(43, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 10', '::1', '2026-09-20 12:47:48'),
+(44, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 14', '::1', '2026-09-20 12:50:51'),
+(45, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 14', '::1', '2026-09-20 12:51:01'),
+(46, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 14', '::1', '2026-09-20 12:55:16'),
+(47, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 10', '::1', '2026-09-20 12:55:28'),
+(48, NULL, 1, 'Ainembabazi Docus', 'member', 'Logout', 'User signed out', '::1', '2026-09-20 12:55:32'),
+(49, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-09-20 12:56:07'),
+(50, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 14', '::1', '2026-09-20 12:56:42'),
+(51, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-09-20 12:58:08'),
+(52, NULL, 1, 'Ainembabazi Docus', 'member', 'Login', 'Member signed in', '::1', '2026-09-20 12:58:38'),
+(53, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 14', '::1', '2026-09-20 12:58:59'),
+(54, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 7', '::1', '2026-09-20 13:12:37'),
+(55, NULL, 1, 'Ainembabazi Docus', 'member', 'Logout', 'User signed out', '::1', '2026-09-20 13:16:24'),
+(56, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-09-20 13:17:01'),
+(57, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-09-20 13:22:28'),
+(58, 2, NULL, 'Aine Docus', 'admin', 'Login', 'Staff user signed in', '::1', '2026-09-20 13:24:16'),
+(59, 2, NULL, 'Aine Docus', 'admin', 'Request Approved', 'Librarian approved  for Book ID 14', '::1', '2026-09-20 13:25:44'),
+(60, 2, NULL, 'Aine Docus', 'admin', 'Request Approved', 'Librarian approved  for Book ID 10', '::1', '2026-09-20 13:26:26'),
+(61, 2, NULL, 'Aine Docus', 'admin', 'Logout', 'User signed out', '::1', '2026-09-20 13:37:06'),
+(62, NULL, 1, 'Ainembabazi Docus', 'member', 'Login', 'Member signed in', '::1', '2026-09-20 13:38:09'),
+(63, NULL, 1, 'Ainembabazi Docus', 'member', 'Book Renewed', 'Member ID 1 extended loan for Book ID 14. New due date: 2026-10-11.', '::1', '2026-09-20 13:38:33'),
+(64, NULL, 1, 'Ainembabazi Docus', 'member', 'Login', 'Member signed in', '::1', '2026-09-29 15:13:16'),
+(65, NULL, 1, 'Ainembabazi Docus', 'member', 'Logout', 'User signed out', '::1', '2026-09-29 15:50:59'),
+(66, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-09-29 15:51:28'),
+(67, 4, NULL, 'Alice Mbabazi', 'librarian', 'Request Approved', 'Librarian approved  for Book ID 7', '::1', '2026-09-29 17:11:16'),
+(68, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-09-29 18:17:56'),
+(69, NULL, NULL, 'Unverified account (adocus56@gmail.com)', 'unknown', 'Login Failed', 'Failed sign-in attempt for adocus56@gmail.com', '::1', '2026-09-29 18:18:30'),
+(70, NULL, NULL, 'Unverified account (adocus56@gmail.com)', 'unknown', 'Login Failed', 'Failed sign-in attempt for adocus56@gmail.com', '::1', '2026-09-29 18:18:49'),
+(71, 2, NULL, 'Aine Docus', 'admin', 'Login', 'Staff user signed in', '::1', '2026-09-29 18:22:25'),
+(72, 2, NULL, 'Aine Docus', 'admin', 'Staff User Deactivated', 'Staff account #3 (Mbabazi Docus, Docusmbabazi@gmail.com) deactivated.', '::1', '2026-09-29 18:36:29'),
+(73, 2, NULL, 'Aine Docus', 'admin', 'Staff User Reactivated', 'Staff account #3 (Mbabazi Docus, Docusmbabazi@gmail.com) reactivated.', '::1', '2026-09-29 18:36:39'),
+(74, 2, NULL, 'Aine Docus', 'admin', 'Member Deactivated', 'Member #2 (Namanya Bless, blessnamanya12@gmail.com) deactivated.', '::1', '2026-09-29 18:51:42'),
+(75, 2, NULL, 'Aine Docus', 'admin', 'Member Reactivated', 'Member #2 (Namanya Bless, blessnamanya12@gmail.com) reactivated.', '::1', '2026-09-29 18:51:55'),
+(76, 2, NULL, 'Aine Docus', 'admin', 'Staff Details Updated', 'Staff account #3 (Docusmbabazi@gmail.com) updated: Email changed.', '::1', '2026-09-29 19:01:09'),
+(77, 2, NULL, 'Aine Docus', 'admin', 'Staff Details Updated', 'Staff account #2 (adocus56@gmail.com) updated: Firstname changed.', '::1', '2026-09-29 19:09:20'),
+(78, 2, NULL, 'Ainemu Docus', 'admin', 'Staff Details Updated', 'Staff account #2 (adocus56@gmail.com) updated: Firstname changed.', '::1', '2026-09-29 19:09:53'),
+(79, NULL, 1, 'Ainembabazi Docus', 'member', 'Login', 'Member signed in', '::1', '2026-09-30 21:43:00'),
+(80, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 14', '::1', '2026-09-30 21:44:14'),
+(81, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 14', '::1', '2026-09-30 21:54:56'),
+(82, NULL, 1, 'Ainembabazi Docus', 'member', 'Return Requested', 'Return request for book ID 14', '::1', '2026-09-30 21:59:26'),
+(83, NULL, 1, 'Ainembabazi Docus', 'member', 'Logout', 'User signed out', '::1', '2026-09-30 21:59:38'),
+(84, NULL, NULL, 'Unverified account (alicembabazi12@gmail.com)', 'unknown', 'Login Failed', 'Failed sign-in attempt for alicembabazi12@gmail.com', '::1', '2026-09-30 22:00:01'),
+(85, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-09-30 22:00:15'),
+(86, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-09-30 22:59:58'),
+(87, NULL, 1, 'Ainembabazi Docus', 'member', 'Login', 'Member signed in', '::1', '2026-09-30 23:01:58'),
+(88, NULL, 1, 'Ainembabazi Docus', 'member', 'Logout', 'User signed out', '::1', '2026-09-30 23:16:02'),
+(89, NULL, NULL, 'System', 'system', 'Overdue Reminder Sent', 'Auto-notification sent to Member ID 1 for Database System Concepts.', NULL, '2026-10-10 17:50:26'),
+(90, NULL, NULL, 'System', 'system', 'Overdue Reminder Sent', 'Auto-notification sent to Member ID 1 for Computer Networking: A Top-Down Approach.', NULL, '2026-10-10 17:50:26'),
+(91, NULL, NULL, 'System', 'system', 'Due Date Reminder Sent', 'Auto-notification sent to Member ID 1 for Applied Cryptography.', NULL, '2026-10-10 17:50:26'),
+(92, NULL, NULL, 'Unverified account (docus@mail.com)', 'unknown', 'Login Failed', 'Failed sign-in attempt for docus@mail.com', '::1', '2026-10-10 17:54:27'),
+(93, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-10-10 17:55:57'),
+(94, 4, 3, 'Disan Mwesigwa', 'member', 'Member Registered', 'New member account created.', '::1', '2026-10-10 19:06:10'),
+(95, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-10-10 22:02:34'),
+(96, NULL, 3, 'Disan Mwesigwa', 'member', 'Login', 'Member signed in', '::1', '2026-10-10 22:03:41'),
+(97, NULL, 3, 'Disan Mwesigwa', 'member', 'Borrow Request', 'Check Out request for book: Cisco', '::1', '2026-10-10 22:06:29'),
+(98, NULL, 3, 'Disan Mwesigwa', 'member', 'Logout', 'User signed out', '::1', '2026-10-10 22:06:40'),
+(99, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-10-10 22:06:50'),
+(100, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-10-11 19:49:27'),
+(101, NULL, 3, 'Disan Mwesigwa', 'member', 'Login', 'Member signed in', '::1', '2026-10-11 19:50:01'),
+(102, NULL, 3, 'Disan Mwesigwa', 'member', 'Logout', 'User signed out', '::1', '2026-10-11 19:51:08'),
+(103, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-10-11 19:51:25'),
+(104, 4, NULL, 'Alice Mbabazi', 'librarian', 'Borrow Request Approved', 'Approve borrow request #32 for Book ID 22.', '::1', '2026-10-11 19:51:48'),
+(105, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-10-11 19:52:01'),
+(106, NULL, 3, 'Disan Mwesigwa', 'member', 'Login', 'Member signed in', '::1', '2026-10-11 19:52:28'),
+(107, NULL, 3, 'Disan Mwesigwa', 'member', 'Logout', 'User signed out', '::1', '2026-10-11 20:22:18'),
+(108, NULL, 4, 'Shelk Sheldon', 'member', 'Member Registered', 'New member account created.', '::1', '2026-10-11 20:24:58'),
+(109, NULL, 4, 'Shelk Sheldon', 'member', 'Login', 'Member signed in', '::1', '2026-10-11 20:25:50'),
+(110, NULL, 4, 'Shelk Sheldon', 'member', 'Borrow Request', 'Check Out request for book: Clean Code: A Handbook of Agile Software Craftsmanship', '::1', '2026-10-11 20:26:21'),
+(111, NULL, 4, 'Shelk Sheldon', 'member', 'Logout', 'User signed out', '::1', '2026-10-11 20:26:56'),
+(112, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-10-11 20:27:08'),
+(113, 4, NULL, 'Alice Mbabazi', 'librarian', 'Borrow Request Rejectd', 'Reject borrow request #33 for Book ID 1.', '::1', '2026-10-11 20:27:38'),
+(114, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-10-11 20:28:00'),
+(115, NULL, 4, 'Shelk Sheldon', 'member', 'Login', 'Member signed in', '::1', '2026-10-11 20:28:41'),
+(116, NULL, 4, 'Shelk Sheldon', 'member', 'Logout', 'User signed out', '::1', '2026-10-11 20:48:34'),
+(117, NULL, 3, 'Disan Mwesigwa', 'member', 'Login', 'Member signed in', '::1', '2026-10-11 20:49:05'),
+(118, NULL, 3, 'Disan Mwesigwa', 'member', 'Logout', 'User signed out', '::1', '2026-10-11 20:49:58'),
+(119, NULL, 5, 'Docus Aine', 'member', 'Member Registered', 'New member account created.', '::1', '2026-10-11 20:52:18'),
+(120, NULL, 5, 'Docus Aine', 'member', 'Login', 'Member signed in', '::1', '2026-10-11 20:53:03'),
+(121, NULL, 5, 'Docus Aine', 'member', 'Borrow Request', 'Check Out request for book: Computer Networking: A Top-Down Approach', '::1', '2026-10-11 20:53:55'),
+(122, NULL, 5, 'Docus Aine', 'member', 'Library Request Cancelled', 'Member cancelled request #34.', '::1', '2026-10-11 20:54:13'),
+(123, NULL, 5, 'Docus Aine', 'member', 'Borrow Request', 'Check Out request for book: Deep Learning', '::1', '2026-10-11 20:54:49'),
+(124, NULL, 5, 'Docus Aine', 'member', 'Logout', 'User signed out', '::1', '2026-10-11 20:54:59'),
+(125, 4, NULL, 'Alice Mbabazi', 'librarian', 'Login', 'Staff user signed in', '::1', '2026-10-11 20:55:07'),
+(126, 4, NULL, 'Alice Mbabazi', 'librarian', 'Borrow Request Approved', 'Approve borrow request #35 for Book ID 16.', '::1', '2026-10-11 20:55:16'),
+(127, 4, NULL, 'Alice Mbabazi', 'librarian', 'Logout', 'User signed out', '::1', '2026-10-11 20:55:39'),
+(128, NULL, 5, 'Docus Aine', 'member', 'Login', 'Member signed in', '::1', '2026-10-11 20:56:29');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `audit_logs`
+--
+
+CREATE TABLE `audit_logs` (
+  `AuditID` bigint(20) NOT NULL,
+  `ActorID` varchar(64) DEFAULT NULL,
+  `ActorEmail` varchar(255) NOT NULL,
+  `ActorRole` varchar(32) NOT NULL,
+  `Action` varchar(80) NOT NULL,
+  `EntityType` varchar(80) NOT NULL,
+  `EntityID` varchar(64) DEFAULT NULL,
+  `EntityName` varchar(255) NOT NULL,
+  `Details` text NOT NULL,
+  `CreatedAt` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `audit_logs`
+--
+
+INSERT INTO `audit_logs` (`AuditID`, `ActorID`, `ActorEmail`, `ActorRole`, `Action`, `EntityType`, `EntityID`, `EntityName`, `Details`, `CreatedAt`) VALUES
+(1, '1', 'adocus562@gmail.com', 'member', 'Requested borrow', 'Loan', '2', 'Computer Networks', 'Ainembabazi Docus submitted a borrow request.', '2026-10-04 23:35:24'),
+(2, '4', 'alicembabazi12@gmail.com', 'librarian', 'Approved borrow request', 'Loan', '2', 'Computer Networks', 'Ainembabazi Docus\'s borrow request was approved.', '2026-10-04 23:39:04');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `authors`
+--
+
+CREATE TABLE `authors` (
+  `AuthorID` int(11) NOT NULL,
+  `AuthorName` varchar(150) NOT NULL,
+  `Biography` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `authors`
+--
+
+INSERT INTO `authors` (`AuthorID`, `AuthorName`, `Biography`) VALUES
+(1, 'Robert C. Martin', 'American software engineer known as Uncle Bob, author of Clean Code and Clean Architecture.'),
+(2, 'Andrew S. Tanenbaum', 'Professor of Computer Science at VU Amsterdam, author of classic OS and networking textbooks.'),
+(3, 'Abraham Silberschatz', 'Computer scientist at Yale University, author of Database System Concepts textbook.'),
+(4, 'James F. Kurose', 'Professor of Computer Science at UMass Amherst, co-author of Computer Networking: A Top-Down Approach.'),
+(5, 'Keith Ross', 'Professor at NYU, co-author of Computer Networking and expert in peer-to-peer systems.'),
+(6, 'Jon Duckett', 'British web designer and author of best-selling HTML & CSS and JavaScript & jQuery books.'),
+(7, 'David Flanagan', 'American computer programmer and author of JavaScript: The Definitive Guide.'),
+(8, 'Bruce Schneier', 'American cryptographer, security technologist and author on cybersecurity.'),
+(9, 'Ian Goodfellow', 'AI researcher, pioneer of generative adversarial networks, co-author of Deep Learning.'),
+(10, 'Aurélien Géron', 'Machine learning consultant and author of Hands-On Machine Learning.'),
+(11, 'Thomas H. Cormen', 'Professor at Dartmouth College, lead author of Introduction to Algorithms.'),
+(12, 'Erich Gamma', 'Swiss computer scientist, one of the Gang of Four, co-author of Design Patterns.'),
+(13, 'Brian W. Kernighan', 'Canadian computer scientist, co-author of The C Programming Language.'),
+(14, 'Dennis M. Ritchie', 'American computer scientist, creator of the C language and UNIX.'),
+(15, 'Larry L. Peterson', 'Professor at Princeton, author of Computer Networks: A Systems Approach.'),
+(16, 'Martin Kleppmann', 'Cambridge researcher and author of Designing Data-Intensive Applications.'),
+(17, 'Gene Kim', 'Author of The Phoenix Project and DevOps Handbook.'),
+(18, 'William Stallings', 'Author of many textbooks on computer security, networking and OS.'),
+(19, 'Charles P. Pfleeger', 'Security researcher and author of Security in Computing.'),
+(20, 'W. Richard Stevens', 'Legendary author of UNIX Network Programming and TCP/IP Illustrated.'),
+(21, 'Docus', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `books`
+--
+
+CREATE TABLE `books` (
+  `BookID` int(11) NOT NULL,
+  `Title` varchar(255) NOT NULL,
+  `ISBN` varchar(20) DEFAULT NULL,
+  `Description` text DEFAULT NULL,
+  `PublicationYear` int(11) DEFAULT NULL,
+  `Genre` varchar(80) DEFAULT NULL,
+  `TotalCopies` int(11) NOT NULL DEFAULT 0,
+  `AvailableCopies` int(11) NOT NULL DEFAULT 0,
+  `CategoryID` int(11) DEFAULT NULL,
+  `AuthorID` int(11) DEFAULT NULL,
+  `PublisherID` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `books`
+--
+
+INSERT INTO `books` (`BookID`, `Title`, `ISBN`, `PublicationYear`, `Genre`, `TotalCopies`, `AvailableCopies`, `CategoryID`, `AuthorID`, `PublisherID`) VALUES
+(1, 'Clean Code: A Handbook of Agile Software Craftsmanship', '9780132350884', 2008, 'Programming', 5, 5, 1, 1, 2),
+(2, 'The C Programming Language', NULL, 2003, 'Programming', 3, 3, 1, 13, 5),
+(3, 'Introduction to Algorithms', '9780262033848', 2009, 'Programming', 3, 3, 1, 11, 10),
+(4, 'Design Patterns: Elements of Reusable Object-Oriented Software', '9780201633610', 1994, 'Programming', 3, 3, 1, 12, 5),
+(5, 'HTML and CSS: Design and Build Websites', '9781118008188', 2011, 'Web Development', 6, 6, 2, 6, 4),
+(6, 'JavaScript: The Definitive Guide', '9781491952023', 2020, 'Web Development', 4, 4, 2, 7, 1),
+(7, 'Database System Concepts', '9780078022159', 2010, 'Databases', 5, 4, 3, 3, 3),
+(8, 'Designing Data-Intensive Applications', '9781449373320', 2017, 'Databases', 3, 3, 3, 16, 1),
+(9, 'Computer Networks', '9780132126953', 2010, 'Networking', 4, 3, 4, 2, 2),
+(10, 'Computer Networking: A Top-Down Approach', '9780133594140', 2016, 'Networking', 5, 4, 4, 4, 2),
+(12, 'Computer Networks: A Systems Approach', '9780123850591', 2011, 'Networking', 3, 3, 4, 15, 10),
+(13, 'Security in Computing', '9780134085043', 2015, 'Cybersecurity', 3, 3, 5, 19, 2),
+(14, 'Applied Cryptography', '9781119096726', 2015, 'Cybersecurity', 3, 3, 5, 8, 4),
+(16, 'Deep Learning', '9780262035613', 2016, 'Data Science', 3, 2, 6, 9, 10),
+(17, 'Hands-On Machine Learning with Scikit-Learn, Keras and TensorFlow', '9781492032649', 2019, 'Data Science', 4, 4, 6, 10, 1),
+(18, 'Modern Operating Systems', '9780133591620', 2014, 'Operating Systems', 4, 4, 7, 2, 2),
+(19, 'Operating System Concepts', '9781118063330', 2012, 'Operating Systems', 5, 5, 7, 3, 4),
+(22, 'Cisco', NULL, 2008, NULL, 5, 3, 4, 21, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `booktags`
+--
+
+CREATE TABLE `booktags` (
+  `BookTagID` int(11) NOT NULL,
+  `BookID` int(11) NOT NULL,
+  `TagID` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `booktags`
+--
+
+INSERT INTO `booktags` (`BookTagID`, `BookID`, `TagID`) VALUES
+(1, 1, 1),
+(2, 1, 5),
+(3, 1, 6),
+(4, 2, 2),
+(5, 2, 4),
+(6, 2, 8),
+(7, 3, 3),
+(8, 3, 5),
+(9, 3, 8),
+(10, 4, 2),
+(11, 4, 5),
+(12, 4, 6),
+(13, 5, 1),
+(14, 5, 4),
+(15, 5, 6),
+(16, 6, 3),
+(17, 6, 5),
+(18, 7, 3),
+(19, 7, 8),
+(20, 8, 1),
+(21, 8, 5),
+(22, 8, 6),
+(23, 9, 3),
+(24, 9, 5),
+(25, 9, 8),
+(26, 10, 4),
+(27, 10, 8),
+(30, 12, 5),
+(31, 12, 6),
+(32, 13, 3),
+(33, 13, 8),
+(35, 14, 3),
+(34, 14, 5),
+(38, 16, 5),
+(39, 16, 6),
+(40, 17, 1),
+(41, 17, 5),
+(42, 17, 6),
+(43, 18, 3),
+(44, 18, 8),
+(45, 19, 3),
+(46, 19, 8);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `booktransactions`
+--
+
+CREATE TABLE `booktransactions` (
+  `TransactionID` int(11) NOT NULL,
+  `TransactionType` enum('Check Out','Check In','Reserve','Cancel','Renew') NOT NULL,
+  `TransactionDate` datetime NOT NULL DEFAULT current_timestamp(),
+  `BookID` int(11) NOT NULL,
+  `MemberID` int(11) NOT NULL,
+  `Status` enum('Active','Completed','Cancelled','Expired','Pending') NOT NULL DEFAULT 'Active'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `booktransactions`
+--
+
+INSERT INTO `booktransactions` (`TransactionID`, `TransactionType`, `TransactionDate`, `BookID`, `MemberID`, `Status`) VALUES
+(1, 'Check Out', '2026-09-13 03:31:51', 10, 1, ''),
+(2, 'Check Out', '2026-09-13 03:51:07', 14, 1, 'Active'),
+(3, 'Check Out', '2026-09-13 03:59:41', 7, 1, ''),
+(4, 'Reserve', '2026-09-13 04:17:31', 10, 1, 'Pending'),
+(5, 'Check In', '2026-09-13 05:44:00', 14, 1, 'Pending'),
+(6, 'Check In', '2026-09-13 05:44:11', 14, 1, 'Pending'),
+(7, 'Check In', '2026-09-16 03:03:07', 14, 1, 'Cancelled'),
+(8, 'Check In', '2026-09-16 03:04:47', 14, 1, 'Pending'),
+(9, 'Check In', '2026-09-20 11:32:24', 14, 1, 'Pending'),
+(10, 'Check In', '2026-09-20 11:32:30', 14, 1, 'Pending'),
+(11, 'Check In', '2026-09-20 11:35:29', 10, 1, 'Pending'),
+(12, 'Check In', '2026-09-20 11:35:38', 10, 1, 'Pending'),
+(13, 'Check In', '2026-09-20 12:03:03', 10, 1, 'Pending'),
+(14, 'Check In', '2026-09-20 12:03:14', 10, 1, 'Pending'),
+(15, 'Check In', '2026-09-20 12:05:39', 7, 1, 'Pending'),
+(16, 'Check In', '2026-09-20 12:05:51', 7, 1, 'Pending'),
+(17, 'Check In', '2026-09-20 12:10:07', 7, 1, 'Pending'),
+(18, 'Check In', '2026-09-20 12:10:20', 7, 1, 'Pending'),
+(19, 'Check In', '2026-09-20 12:16:45', 10, 1, 'Pending'),
+(20, 'Check In', '2026-09-20 12:16:54', 10, 1, 'Pending'),
+(21, 'Check In', '2026-09-20 12:47:19', 10, 1, 'Pending'),
+(22, 'Check In', '2026-09-20 12:47:48', 10, 1, 'Pending'),
+(23, 'Check In', '2026-09-20 12:50:51', 14, 1, 'Pending'),
+(24, 'Check In', '2026-09-20 12:51:00', 14, 1, 'Pending'),
+(25, 'Check In', '2026-09-20 12:55:16', 14, 1, 'Pending'),
+(26, 'Check In', '2026-09-20 12:55:27', 10, 1, 'Pending'),
+(27, 'Check In', '2026-09-20 12:58:58', 14, 1, 'Pending'),
+(28, 'Check In', '2026-09-20 13:12:37', 7, 1, 'Pending'),
+(29, 'Check In', '2026-09-30 21:44:14', 14, 1, 'Pending'),
+(30, 'Check In', '2026-09-30 21:54:56', 14, 1, 'Pending'),
+(31, 'Check In', '2026-09-30 21:59:26', 14, 1, 'Pending'),
+(32, 'Check Out', '2026-10-10 22:06:29', 22, 3, 'Active'),
+(33, 'Check Out', '2026-10-11 20:26:21', 1, 4, 'Cancelled'),
+(34, 'Check Out', '2026-10-11 20:53:55', 10, 5, 'Cancelled'),
+(35, 'Check Out', '2026-10-11 20:54:49', 16, 5, 'Active');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `borrow_requests`
+--
+
+CREATE TABLE `borrow_requests` (
+  `RequestID` int(11) NOT NULL,
+  `MemberID` int(11) NOT NULL,
+  `BookID` int(11) NOT NULL,
+  `RequestType` enum('Borrow','Reserve') NOT NULL,
+  `Status` enum('Pending','Approved','Rejected','ReturnPending','ExtensionPending','Returned') NOT NULL DEFAULT 'Pending',
+  `RequestedAt` timestamp NOT NULL DEFAULT current_timestamp(),
+  `ReviewedAt` timestamp NULL DEFAULT NULL,
+  `DueAt` datetime DEFAULT NULL,
+  `RequestedDays` int(11) DEFAULT NULL,
+  `FineAmount` int(11) NOT NULL DEFAULT 0,
+  `ReturnRequestedAt` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `borrow_requests`
+--
+
+INSERT INTO `borrow_requests` (`RequestID`, `MemberID`, `BookID`, `RequestType`, `Status`, `RequestedAt`, `ReviewedAt`, `DueAt`, `RequestedDays`, `FineAmount`, `ReturnRequestedAt`) VALUES
+(1, 1, 14, 'Borrow', 'Returned', '2026-10-04 21:15:30', '2026-10-04 22:27:57', NULL, NULL, 0, '2026-10-05 04:26:41'),
+(2, 1, 9, 'Borrow', 'Approved', '2026-10-04 23:35:23', '2026-10-04 23:39:03', '2026-10-12 05:39:03', NULL, 0, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `categories`
+--
+
+CREATE TABLE `categories` (
+  `CategoryID` int(11) NOT NULL,
+  `CategoryName` varchar(100) NOT NULL,
+  `Description` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `categories`
+--
+
+INSERT INTO `categories` (`CategoryID`, `CategoryName`, `Description`) VALUES
+(1, 'Programming', 'Programming languages, coding practices and software development'),
+(2, 'Web Development', 'HTML, CSS, JavaScript, PHP and full-stack web technologies'),
+(3, 'Databases', 'Database design, SQL, NoSQL and data modelling'),
+(4, 'Networking', 'Computer networks, protocols, routers and communication'),
+(5, 'Cybersecurity', 'Information security, ethical hacking and cryptography'),
+(6, 'Data Science', 'Data analysis, statistics, machine learning and AI'),
+(7, 'Operating Systems', 'Windows, Linux, macOS and system administration'),
+(8, 'Hardware', 'Computer hardware, electronics and embedded systems'),
+(9, 'Software Engineering', 'Software design, architecture, testing and project management'),
+(10, 'ICT Fundamentals', 'Introduction to computing, digital literacy and IT basics'),
+(11, 'run', 'Added from admin page');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `contactmessages`
+--
+
+CREATE TABLE `contactmessages` (
+  `MessageID` int(11) NOT NULL,
+  `Name` varchar(120) NOT NULL,
+  `Email` varchar(120) NOT NULL,
+  `Subject` varchar(180) NOT NULL,
+  `Message` text NOT NULL,
+  `ReplyMessage` text DEFAULT NULL,
+  `RepliedAt` timestamp NULL DEFAULT NULL,
+  `Status` enum('new','read','replied','archived') NOT NULL DEFAULT 'new',
+  `IPAddress` varchar(45) DEFAULT NULL,
+  `UserAgent` varchar(255) DEFAULT NULL,
+  `SentAt` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `contactmessages`
+--
+
+INSERT INTO `contactmessages` (`MessageID`, `Name`, `Email`, `Subject`, `Message`, `ReplyMessage`, `RepliedAt`, `Status`, `IPAddress`, `UserAgent`, `SentAt`) VALUES
+(1, 'Agaba Praise', 'agabapraise12@gmail.com', 'Need some books', 'wanted some help on how to borrow books', 'please create an account on our home page and you access the books, choose what you want then inform me', '2026-09-13 00:26:09', 'replied', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36 Edg/122.0.0.0', '2026-09-13 00:15:18');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `email_queue`
+--
+
+CREATE TABLE `email_queue` (
+  `EmailID` bigint(20) NOT NULL,
+  `Recipient` varchar(254) NOT NULL,
+  `Subject` varchar(180) NOT NULL,
+  `Message` text NOT NULL,
+  `Status` enum('queued','sending','sent','failed') NOT NULL DEFAULT 'queued',
+  `Attempts` tinyint(3) UNSIGNED NOT NULL DEFAULT 0,
+  `CreatedAt` timestamp NOT NULL DEFAULT current_timestamp(),
+  `SentAt` timestamp NULL DEFAULT NULL,
+  `LastError` varchar(500) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `email_queue`
+--
+
+INSERT INTO `email_queue` (`EmailID`, `Recipient`, `Subject`, `Message`, `Status`, `Attempts`, `CreatedAt`, `SentAt`, `LastError`) VALUES
+(1, 'disanmwesigwa19@gmail.com', 'Borrow Request Approved', 'Your request for Cisco was approved. It is due Oct 25, 2026.', 'queued', 0, '2026-10-11 16:51:49', NULL, NULL),
+(2, 'sheldon@yahoo.com', 'Borrow Request Declined', 'Your borrow request for Clean Code: A Handbook of Agile Software Craftsmanship was declined. Please contact the library if you need help.', 'queued', 0, '2026-10-11 17:27:39', NULL, NULL),
+(3, 'docus@yahoo.com', 'Borrow Request Approved', 'Your request for Deep Learning was approved. It is due Oct 25, 2026.', 'queued', 0, '2026-10-11 17:55:16', NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `fines`
+--
+
+CREATE TABLE `fines` (
+  `FineID` int(11) NOT NULL,
+  `TransactionID` int(11) NOT NULL,
+  `MemberID` int(11) NOT NULL,
+  `Amount` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `Status` enum('Unpaid','Paid','Waived') NOT NULL DEFAULT 'Unpaid',
+  `PaidAt` datetime DEFAULT NULL,
+  `CreatedAt` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `members`
+--
+
+CREATE TABLE `members` (
+  `MemberID` int(11) NOT NULL,
+  `Firstname` varchar(80) NOT NULL,
+  `Lastname` varchar(80) NOT NULL,
+  `Gender` enum('Male','Female','Other') DEFAULT NULL,
+  `Address` varchar(255) DEFAULT NULL,
+  `ContactNumber` varchar(30) DEFAULT NULL,
+  `Email` varchar(120) DEFAULT NULL,
+  `PasswordHash` varchar(255) NOT NULL,
+  `CreatedAt` timestamp NOT NULL DEFAULT current_timestamp(),
+  `IsActive` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `members`
+--
+
+INSERT INTO `members` (`MemberID`, `Firstname`, `Lastname`, `Gender`, `Address`, `ContactNumber`, `Email`, `PasswordHash`, `CreatedAt`, `IsActive`) VALUES
+(1, 'Ainembabazi', 'Docus', 'Female', 'Rukungiri', NULL, 'adocus562@gmail.com', '$2b$10$/B0IbKdvZ9SdJtRiNWf1Xu2EawoHztHf/zL5K/zHy1YWd0Mrs6Mtu', '2026-09-12 20:49:52', 1),
+(2, 'Namanya', 'Bless', 'Male', 'Rukungiri ', '+256741604403', 'blessnamanya12@gmail.com', '$2b$10$8RJp26WL0gXFFyNxg6jAB.FAGA1q8xjng.benKZLasH.t/CI7xCrm', '2026-09-23 07:20:38', 1),
+(3, 'Disan', 'Mwesigwa', 'Male', 'Ibanda', '0775225115', 'disanmwesigwa19@gmail.com', '$2y$10$X6p2OlOW2xnlTenlXdF9hOSrBDCAussuknZ5wptyXIE9mvGZx3pPS', '2026-10-10 16:06:10', 1),
+(4, 'Shelk', 'Sheldon', 'Male', 'Mbarara', '0775225115', 'sheldon@yahoo.com', '$2y$10$Jcrmwmxmse.jxCLHqldevuaiCKSNLgrWChIXBAXy2jJnRDwwbhzdK', '2026-10-11 17:24:58', 1),
+(5, 'Docus', 'Aine', 'Female', 'Gulu', '0766812345', 'docus@yahoo.com', '$2y$10$QIpL7NZw6SBagp8ZbY/0L.odbWiD/V4dTUV5m7eOkgY/9UARB7bDW', '2026-10-11 17:52:18', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `notifications`
+--
+
+CREATE TABLE `notifications` (
+  `NotificationID` int(11) NOT NULL,
+  `MemberID` int(11) DEFAULT NULL,
+  `UserID` int(11) DEFAULT NULL,
+  `RelatedBookID` int(11) DEFAULT NULL,
+  `Type` enum('due_soon','overdue','reservation_ready','system') NOT NULL DEFAULT 'system',
+  `Title` varchar(120) NOT NULL,
+  `Message` varchar(255) NOT NULL,
+  `Status` enum('unread','read') NOT NULL DEFAULT 'unread',
+  `CreatedAt` timestamp NOT NULL DEFAULT current_timestamp(),
+  `ReadAt` timestamp NULL DEFAULT NULL,
+  `ExpiresAt` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `notifications`
+--
+
+INSERT INTO `notifications` (`NotificationID`, `MemberID`, `UserID`, `RelatedBookID`, `Type`, `Title`, `Message`, `Status`, `CreatedAt`, `ReadAt`, `ExpiresAt`) VALUES
+(1, 1, NULL, 14, 'due_soon', 'Due Soon Reminder', 'Your copy of Applied Cryptography is due in 2 day(s). Please plan your return in time.', 'unread', '2026-10-05 03:00:00', NULL, NULL),
+(2, NULL, 2, NULL, 'system', 'System Update', 'The library reminder system has been activated for staff monitoring.', 'unread', '2026-10-05 03:05:00', NULL, NULL),
+(3, 1, NULL, 7, 'overdue', 'Overdue Book Notice', 'Your copy of Database System Concepts is overdue by 13 day(s). Please return it or contact the library desk immediately.', 'unread', '2026-10-10 14:50:26', NULL, NULL),
+(4, 1, NULL, 10, 'overdue', 'Overdue Book Notice', 'Your copy of Computer Networking: A Top-Down Approach is overdue by 13 day(s). Please return it or contact the library desk immediately.', 'unread', '2026-10-10 14:50:26', NULL, NULL),
+(5, 1, NULL, 14, 'due_soon', 'Due Soon Reminder', 'Your copy of Applied Cryptography is due in 1 day(s). Please plan your return in time.', 'unread', '2026-10-10 14:50:26', NULL, NULL),
+(6, 3, NULL, 22, 'system', 'Borrow Request Approved', 'Your request for Cisco was approved. It is due Oct 25, 2026.', 'unread', '2026-10-11 16:51:48', NULL, NULL),
+(7, 4, NULL, 1, 'system', 'Borrow Request Declined', 'Your borrow request for Clean Code: A Handbook of Agile Software Craftsmanship was declined. Please contact the library if you need help.', 'unread', '2026-10-11 17:27:38', NULL, NULL),
+(8, 5, NULL, 16, 'system', 'Borrow Request Approved', 'Your request for Deep Learning was approved. It is due Oct 25, 2026.', 'unread', '2026-10-11 17:55:16', NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `password_resets`
+--
+
+CREATE TABLE `password_resets` (
+  `ResetID` int(11) NOT NULL,
+  `MemberID` int(11) DEFAULT NULL,
+  `UserID` int(11) DEFAULT NULL,
+  `Token` varchar(128) NOT NULL,
+  `CreatedAt` datetime NOT NULL DEFAULT current_timestamp(),
+  `ExpiresAt` datetime NOT NULL,
+  `UsedAt` datetime DEFAULT NULL,
+  `Status` enum('active','used','expired') NOT NULL DEFAULT 'active'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `password_resets`
+--
+
+INSERT INTO `password_resets` (`ResetID`, `MemberID`, `UserID`, `Token`, `CreatedAt`, `ExpiresAt`, `UsedAt`, `Status`) VALUES
+(1, 1, NULL, 'bec6886273b674f7ec27e9b336405ce6a53bd73e4b1737309edbc0f81aac8762', '2026-09-13 04:09:03', '2026-09-13 14:09:03', NULL, 'expired'),
+(2, 1, NULL, '8c7fbf0c8ae38405593710714f1289fc186d274046bea47b035fc046a72afec3', '2026-09-13 04:22:34', '2026-09-13 14:22:34', NULL, 'expired'),
+(3, 1, NULL, 'e6c344acba3053dc4dab70dc1bc3d7a0d40d5f5a640aef3499c2607b80521eb4', '2026-09-13 04:24:45', '2026-09-13 14:24:45', NULL, 'expired'),
+(4, 1, NULL, 'f4b6d1d6dcc1f40ee53710264f1e119c44fc50642640565df9a29debc423d10b', '2026-09-13 04:25:26', '2026-09-13 14:25:26', NULL, 'expired'),
+(5, 1, NULL, 'a0d47cf8304e44cbf7b4b06dd2c295ae2c6384c337afcf164ad02e2540a94e39', '2026-09-13 04:26:02', '2026-09-13 14:26:02', NULL, 'expired'),
+(6, 1, NULL, '000591c2b32f89ce5975ba64619d400519ccf972ceebc5da640a589126710806', '2026-09-13 04:29:02', '2026-09-13 14:29:02', NULL, 'expired'),
+(7, 1, NULL, 'ead170c17f3ecbe59ab6614dcc671c5f6d60947f5b23843f6e385162aecdba2f', '2026-09-13 04:29:32', '2026-09-13 14:29:32', NULL, 'expired'),
+(8, 1, NULL, 'a6cdf704cb3be68beda6c3df8fc0cf51920d417b5dc3d372b7107914ecfa799c', '2026-09-13 04:29:36', '2026-09-13 14:29:36', NULL, 'expired'),
+(9, 1, NULL, 'da300c54e08317c6738b7cce15cb9e02bce3a4e41f3cd8dab04a5a317c9512a3', '2026-09-13 04:33:07', '2026-09-13 14:33:07', NULL, 'expired'),
+(10, 1, NULL, 'ce981bc44f06869836529eb878cd9776734318ea3a2ae482e3a7a3163b17e458', '2026-09-13 04:33:57', '2026-09-13 14:33:57', NULL, 'expired'),
+(11, 1, NULL, '02944a51d2e2d33a178d9b9a0eceba6f200c326ea0d8d336f73cc5b20d34a75f', '2026-09-13 04:35:37', '2026-09-13 14:35:37', NULL, 'expired'),
+(12, 1, NULL, 'ba46152e462e2fc90fb1ea585b0dafba764b1f79bb33b987c2ee123013821eb0', '2026-09-13 05:00:25', '2026-09-13 15:00:25', '2026-09-13 05:00:44', 'used'),
+(13, 1, NULL, '034d7313a5266e85e540dabd7328dee9449f5526a2d551a302625c106c35eac2', '2026-09-13 05:03:39', '2026-09-13 15:03:39', '2026-09-13 05:03:59', 'used'),
+(14, 1, NULL, '07d1646bd43904ba9af8f3e5813ad2cdd176340f68f77a726f1713e10fe419fa', '2026-09-13 05:42:58', '2026-09-13 15:42:58', '2026-09-13 05:43:18', 'used'),
+(15, 1, NULL, 'fb098d284a94ef481a7bbf4e95aaba640f3eda09fd5c07f024ac254b0f1e0fd0', '2026-09-23 03:55:29', '2026-09-23 04:55:29', '2026-09-23 03:56:26', 'used'),
+(16, 1, NULL, 'd6415b833b54ce940fbf2db0da39f89d38bdf600ec537c806306078d47be96e2', '2026-09-23 04:06:13', '2026-09-23 05:06:13', '2026-09-23 04:06:50', 'used'),
+(17, NULL, 2, '306f859443dced74d793cc2c710a04b7a298f0ab57f091c785dfc51bbe91837d', '2026-09-23 04:18:20', '2026-09-23 05:18:20', NULL, 'expired'),
+(18, NULL, 4, 'c7572eac521b4808a4b4626fec63cb8cd1825bf7bece20707a9ed3b3e25a4138', '2026-09-23 04:19:03', '2026-09-23 05:19:03', '2026-09-23 04:19:34', 'used'),
+(19, NULL, 2, 'f9880d686b27c1fefa9e28822a057241d8486941ed2edd230c9e47f92e0687b5', '2026-09-23 04:41:06', '2026-09-23 05:41:06', NULL, 'expired'),
+(20, NULL, 2, 'd79c84666b1207c64763aaccef365ae111a35f4e6d6ae7c57546358a46c1d18c', '2026-09-23 04:43:35', '2026-09-23 05:43:35', '2026-09-23 04:44:00', 'used'),
+(21, NULL, 4, 'bd8f1e722b2f43e44750fb29bd70c46ce870a18eaa4ae646297eef6b827723c8', '2026-10-05 05:37:44', '2026-10-05 06:37:44', '2026-10-05 05:38:16', 'used');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `publishers`
+--
+
+CREATE TABLE `publishers` (
+  `PublisherID` int(11) NOT NULL,
+  `PublisherName` varchar(150) NOT NULL,
+  `Address` varchar(255) DEFAULT NULL,
+  `ContactNumber` varchar(30) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `publishers`
+--
+
+INSERT INTO `publishers` (`PublisherID`, `PublisherName`, `Address`, `ContactNumber`) VALUES
+(1, 'O\'Reilly Media', 'Sebastopol, California, USA', '+1 707 827 7000'),
+(2, 'Pearson Education', 'London, UK', '+44 20 7010 2000'),
+(3, 'McGraw-Hill Education', 'New York, USA', '+1 212 512 2000'),
+(4, 'Wiley & Sons', 'Hoboken, New Jersey, USA', '+1 201 748 6000'),
+(5, 'Addison-Wesley', 'Boston, Massachusetts, USA', '+1 617 848 6000'),
+(6, 'Packt Publishing', 'Birmingham, UK', '+44 121 265 6000'),
+(7, 'Apress / Springer', 'New York, USA', '+1 212 460 1500'),
+(8, 'Cambridge University Press', 'Cambridge, UK', '+44 1223 358331'),
+(9, 'No Starch Press', 'San Francisco, California, USA', '+1 415 863 9900'),
+(10, 'MIT Press', 'Cambridge, Massachusetts, USA', '+1 617 253 5646'),
+(11, 'LibraTrack Press', NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `reviews`
+--
+
+CREATE TABLE `reviews` (
+  `ReviewID` int(11) NOT NULL,
+  `BookID` int(11) NOT NULL,
+  `MemberID` int(11) NOT NULL,
+  `Rating` int(11) DEFAULT NULL,
+  `ReviewText` text DEFAULT NULL,
+  `ReviewDate` date NOT NULL DEFAULT curdate()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `reviews`
+--
+
+INSERT INTO `reviews` (`ReviewID`, `BookID`, `MemberID`, `Rating`, `ReviewText`, `ReviewDate`) VALUES
+(1, 14, 1, 5, 'its so interesting', '2026-09-30');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tags`
+--
+
+CREATE TABLE `tags` (
+  `TagID` int(11) NOT NULL,
+  `TagName` varchar(60) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `tags`
+--
+
+INSERT INTO `tags` (`TagID`, `TagName`) VALUES
+(5, 'Advanced'),
+(4, 'Beginner Friendly'),
+(1, 'Bestseller'),
+(2, 'Classic'),
+(7, 'Exam Prep'),
+(6, 'Recommended'),
+(3, 'Reference'),
+(8, 'University Textbook');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `transactiondetails`
+--
+
+CREATE TABLE `transactiondetails` (
+  `DetailID` int(11) NOT NULL,
+  `TransactionID` int(11) NOT NULL,
+  `DueDate` date DEFAULT NULL,
+  `ReturnDate` date DEFAULT NULL,
+  `ExpiryDate` date DEFAULT NULL,
+  `RenewCount` int(11) DEFAULT 0,
+  `Remarks` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `transactiondetails`
+--
+
+INSERT INTO `transactiondetails` (`DetailID`, `TransactionID`, `DueDate`, `ReturnDate`, `ExpiryDate`, `RenewCount`, `Remarks`) VALUES
+(1, 1, '2026-09-27', NULL, '2026-09-20', 0, 'Borrowed book'),
+(2, 2, '2026-10-11', NULL, '2026-09-20', 1, 'Renewed on 2026-09-20 13:38:33. Total renewals: 2'),
+(3, 3, '2026-09-27', NULL, '2026-09-20', 0, 'Borrow request awaiting librarian approval'),
+(4, 4, '2026-09-27', NULL, '2026-09-20', 0, 'Reserve request awaiting librarian approval'),
+(5, 5, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(6, 6, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(7, 7, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(8, 8, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(9, 9, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(10, 10, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(11, 11, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(12, 12, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(13, 13, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(14, 14, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(15, 15, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(16, 16, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(17, 17, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(18, 18, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(19, 19, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(20, 20, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(21, 21, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(22, 22, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(23, 23, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(24, 24, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(25, 25, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(26, 26, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(27, 27, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(28, 28, '2026-09-27', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(29, 29, '2026-10-11', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(30, 30, '2026-10-11', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(31, 31, '2026-10-11', NULL, '2026-09-20', 0, 'Return request awaiting librarian approval'),
+(32, 32, '2026-10-25', NULL, NULL, 0, 'Borrow request approved by staff'),
+(33, 33, '2026-10-25', NULL, NULL, 0, 'Borrow request rejected by staff'),
+(34, 34, '2026-10-25', NULL, NULL, 0, 'Borrow request cancelled by member'),
+(35, 35, '2026-10-25', NULL, NULL, 0, 'Borrow request approved by staff');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `UserID` int(11) NOT NULL,
+  `Email` varchar(120) NOT NULL,
+  `PasswordHash` varchar(255) NOT NULL,
+  `Role` enum('admin','librarian') NOT NULL DEFAULT 'librarian',
+  `Firstname` varchar(80) NOT NULL,
+  `Lastname` varchar(80) NOT NULL,
+  `IsActive` tinyint(1) NOT NULL DEFAULT 1,
+  `LastLoginAt` datetime DEFAULT NULL,
+  `CreatedAt` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`UserID`, `Email`, `PasswordHash`, `Role`, `Firstname`, `Lastname`, `IsActive`, `LastLoginAt`, `CreatedAt`) VALUES
+(2, 'adocus56@gmail.com', '$2y$10$ZYnz4fpnQIKrPDFUuF1ynuQDCi/9CUUVa.79nEYvu7YH0IAEx64ni', 'admin', 'Aine', 'Docus', 1, '2026-09-29 18:22:25', '2026-09-13 00:02:18'),
+(3, 'adocusmbabazi@gmail.com', '$2y$10$FotqzT6YpjBkUzAKK7Kj3.XGpIEvcNCiPb4cF8P4gRv0nGjjYdzSa', 'librarian', 'Mbabazi', 'Docus', 1, '2026-09-12 20:09:15', '2026-09-13 00:07:57'),
+(4, 'alicembabazi12@gmail.com', '$2b$10$Cxl/ITZ2mJrZtIzvqrI9z.nkwvHU0X4YhXtvtXHfWPiS5TLTjwy.u', 'librarian', 'Alice', 'Mbabazi', 1, '2026-10-11 20:55:07', '2026-09-13 08:14:00');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `activity_logs`
+--
+ALTER TABLE `activity_logs`
+  ADD PRIMARY KEY (`ActivityID`),
+  ADD KEY `idx_activity_created` (`CreatedAt`),
+  ADD KEY `idx_activity_actor` (`UserID`,`MemberID`);
+
+--
+-- Indexes for table `audit_logs`
+--
+ALTER TABLE `audit_logs`
+  ADD PRIMARY KEY (`AuditID`),
+  ADD KEY `idx_audit_logs_created` (`CreatedAt`,`AuditID`);
+
+--
+-- Indexes for table `authors`
+--
+ALTER TABLE `authors`
+  ADD PRIMARY KEY (`AuthorID`);
+
+--
+-- Indexes for table `books`
+--
+ALTER TABLE `books`
+  ADD PRIMARY KEY (`BookID`),
+  ADD UNIQUE KEY `ISBN` (`ISBN`),
+  ADD KEY `fk_books_category` (`CategoryID`),
+  ADD KEY `fk_books_author` (`AuthorID`),
+  ADD KEY `fk_books_publisher` (`PublisherID`);
+
+--
+-- Indexes for table `booktags`
+--
+ALTER TABLE `booktags`
+  ADD PRIMARY KEY (`BookTagID`),
+  ADD UNIQUE KEY `uq_book_tag` (`BookID`,`TagID`),
+  ADD KEY `fk_bt_tag` (`TagID`);
+
+--
+-- Indexes for table `booktransactions`
+--
+ALTER TABLE `booktransactions`
+  ADD PRIMARY KEY (`TransactionID`),
+  ADD KEY `fk_tx_book` (`BookID`),
+  ADD KEY `fk_tx_member` (`MemberID`);
+
+--
+-- Indexes for table `borrow_requests`
+--
+ALTER TABLE `borrow_requests`
+  ADD PRIMARY KEY (`RequestID`),
+  ADD KEY `idx_borrow_requests_status_requested` (`Status`,`RequestedAt`),
+  ADD KEY `idx_borrow_requests_member_status` (`MemberID`,`Status`);
+
+--
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`CategoryID`),
+  ADD UNIQUE KEY `CategoryName` (`CategoryName`);
+
+--
+-- Indexes for table `contactmessages`
+--
+ALTER TABLE `contactmessages`
+  ADD PRIMARY KEY (`MessageID`),
+  ADD KEY `idx_status` (`Status`),
+  ADD KEY `idx_sent_at` (`SentAt`);
+
+--
+-- Indexes for table `email_queue`
+--
+ALTER TABLE `email_queue`
+  ADD PRIMARY KEY (`EmailID`),
+  ADD KEY `idx_email_queue_status_created` (`Status`,`CreatedAt`);
+
+--
+-- Indexes for table `fines`
+--
+ALTER TABLE `fines`
+  ADD PRIMARY KEY (`FineID`),
+  ADD KEY `TransactionID` (`TransactionID`),
+  ADD KEY `MemberID` (`MemberID`);
+
+--
+-- Indexes for table `members`
+--
+ALTER TABLE `members`
+  ADD PRIMARY KEY (`MemberID`),
+  ADD UNIQUE KEY `Email` (`Email`);
+
+--
+-- Indexes for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD PRIMARY KEY (`NotificationID`),
+  ADD KEY `idx_notifications_member_status` (`MemberID`,`Status`),
+  ADD KEY `idx_notifications_user_status` (`UserID`,`Status`),
+  ADD KEY `idx_notifications_type_created` (`Type`,`CreatedAt`),
+  ADD KEY `fk_notifications_book` (`RelatedBookID`);
+
+--
+-- Indexes for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  ADD PRIMARY KEY (`ResetID`),
+  ADD UNIQUE KEY `Token` (`Token`),
+  ADD KEY `fk_password_resets_member` (`MemberID`),
+  ADD KEY `fk_password_resets_user` (`UserID`);
+
+--
+-- Indexes for table `publishers`
+--
+ALTER TABLE `publishers`
+  ADD PRIMARY KEY (`PublisherID`);
+
+--
+-- Indexes for table `reviews`
+--
+ALTER TABLE `reviews`
+  ADD PRIMARY KEY (`ReviewID`),
+  ADD UNIQUE KEY `uq_book_member` (`BookID`,`MemberID`),
+  ADD KEY `fk_rev_member` (`MemberID`);
+
+--
+-- Indexes for table `tags`
+--
+ALTER TABLE `tags`
+  ADD PRIMARY KEY (`TagID`),
+  ADD UNIQUE KEY `TagName` (`TagName`);
+
+--
+-- Indexes for table `transactiondetails`
+--
+ALTER TABLE `transactiondetails`
+  ADD PRIMARY KEY (`DetailID`),
+  ADD UNIQUE KEY `TransactionID` (`TransactionID`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`UserID`),
+  ADD UNIQUE KEY `Email` (`Email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `activity_logs`
+--
+ALTER TABLE `activity_logs`
+  MODIFY `ActivityID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=129;
+
+--
+-- AUTO_INCREMENT for table `audit_logs`
+--
+ALTER TABLE `audit_logs`
+  MODIFY `AuditID` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `authors`
+--
+ALTER TABLE `authors`
+  MODIFY `AuthorID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT for table `books`
+--
+ALTER TABLE `books`
+  MODIFY `BookID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+
+--
+-- AUTO_INCREMENT for table `booktags`
+--
+ALTER TABLE `booktags`
+  MODIFY `BookTagID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
+
+--
+-- AUTO_INCREMENT for table `booktransactions`
+--
+ALTER TABLE `booktransactions`
+  MODIFY `TransactionID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+
+--
+-- AUTO_INCREMENT for table `borrow_requests`
+--
+ALTER TABLE `borrow_requests`
+  MODIFY `RequestID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `CategoryID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT for table `contactmessages`
+--
+ALTER TABLE `contactmessages`
+  MODIFY `MessageID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `email_queue`
+--
+ALTER TABLE `email_queue`
+  MODIFY `EmailID` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `fines`
+--
+ALTER TABLE `fines`
+  MODIFY `FineID` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `members`
+--
+ALTER TABLE `members`
+  MODIFY `MemberID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `notifications`
+--
+ALTER TABLE `notifications`
+  MODIFY `NotificationID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  MODIFY `ResetID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT for table `publishers`
+--
+ALTER TABLE `publishers`
+  MODIFY `PublisherID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT for table `reviews`
+--
+ALTER TABLE `reviews`
+  MODIFY `ReviewID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `tags`
+--
+ALTER TABLE `tags`
+  MODIFY `TagID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `transactiondetails`
+--
+ALTER TABLE `transactiondetails`
+  MODIFY `DetailID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `UserID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `books`
+--
+ALTER TABLE `books`
+  ADD CONSTRAINT `fk_books_author` FOREIGN KEY (`AuthorID`) REFERENCES `authors` (`AuthorID`),
+  ADD CONSTRAINT `fk_books_category` FOREIGN KEY (`CategoryID`) REFERENCES `categories` (`CategoryID`),
+  ADD CONSTRAINT `fk_books_publisher` FOREIGN KEY (`PublisherID`) REFERENCES `publishers` (`PublisherID`);
+
+--
+-- Constraints for table `booktags`
+--
+ALTER TABLE `booktags`
+  ADD CONSTRAINT `fk_bt_book` FOREIGN KEY (`BookID`) REFERENCES `books` (`BookID`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_bt_tag` FOREIGN KEY (`TagID`) REFERENCES `tags` (`TagID`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `booktransactions`
+--
+ALTER TABLE `booktransactions`
+  ADD CONSTRAINT `fk_tx_book` FOREIGN KEY (`BookID`) REFERENCES `books` (`BookID`),
+  ADD CONSTRAINT `fk_tx_member` FOREIGN KEY (`MemberID`) REFERENCES `members` (`MemberID`);
+
+--
+-- Constraints for table `fines`
+--
+ALTER TABLE `fines`
+  ADD CONSTRAINT `fines_ibfk_1` FOREIGN KEY (`TransactionID`) REFERENCES `booktransactions` (`TransactionID`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fines_ibfk_2` FOREIGN KEY (`MemberID`) REFERENCES `members` (`MemberID`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD CONSTRAINT `fk_notifications_book` FOREIGN KEY (`RelatedBookID`) REFERENCES `books` (`BookID`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_notifications_member` FOREIGN KEY (`MemberID`) REFERENCES `members` (`MemberID`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_notifications_user` FOREIGN KEY (`UserID`) REFERENCES `users` (`UserID`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  ADD CONSTRAINT `fk_password_resets_user` FOREIGN KEY (`UserID`) REFERENCES `users` (`UserID`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `reviews`
+--
+ALTER TABLE `reviews`
+  ADD CONSTRAINT `fk_rev_book` FOREIGN KEY (`BookID`) REFERENCES `books` (`BookID`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_rev_member` FOREIGN KEY (`MemberID`) REFERENCES `members` (`MemberID`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `transactiondetails`
+--
+ALTER TABLE `transactiondetails`
+  ADD CONSTRAINT `chk_renew_count` FOREIGN KEY (`TransactionID`) REFERENCES `booktransactions` (`TransactionID`) ON DELETE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
